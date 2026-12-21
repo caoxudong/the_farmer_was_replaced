@@ -20,13 +20,13 @@ plant_plan = {
 plant_plan_rows = {}
 
 
-def prepare_plant_plan(rows_count: int):
+def prepare_plant_plan(world_size: int):
     for plant_type in plant_plan:
         for row in plant_plan[plant_type]:
             plant_plan_rows[row] = plant_type
 
 
-def determine_plant_type(rows_count: int, x: int, y: int) -> Entities:
+def determine_plant_type(world_size: int, x: int, y: int) -> Entities:
     if x <= 4:
         return Entities.Sunflower
     else:

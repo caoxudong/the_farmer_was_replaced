@@ -6,6 +6,7 @@ from game_libs.libs import (
     North,
     move,
     Entities,
+    get_world_size,
 )
 
 
@@ -14,18 +15,18 @@ def harvest_and_plant(plant_type):
     plant_funcs.plant_sth(plant_type)
 
 
-rows_count = 16
-plant_funcs.prepare_plant_plan(rows_count)
+world_size = get_world_size()
+plant_funcs.prepare_plant_plan(world_size)
 move_funcs.move_to(0, 0)
 while True:
-    for i in range(rows_count):
-        plant_type = plant_funcs.determine_plant_type(rows_count, i, 0)
+    for i in range(world_size):
+        plant_type = plant_funcs.determine_plant_type(world_size, i, 0)
 
         if plant_type == Entities.Sunflower:
-            harvest_funcs.harvest_sunflower_row(rows_count)
+            harvest_funcs.harvest_sunflower_row(world_size)
             move_funcs.move_to_row_head()
         else:
-            for j in range(rows_count):
+            for j in range(world_size):
                 harvest_and_plant(plant_type)
                 move(East)
 

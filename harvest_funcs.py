@@ -9,11 +9,11 @@ def harvest_plant():
         harvest()
 
 
-def harvest_sunflower_row_plant(rows_count: int):
+def harvest_sunflower_row_plant(world_size: int):
     y = get_pos_y()
 
     sunflowers_info = []
-    for i in range(rows_count):
+    for i in range(world_size):
         move_to(i, y)
         pieces = measure()
         sunflowers_info.append(((i, y), pieces))
