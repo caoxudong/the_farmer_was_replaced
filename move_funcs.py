@@ -34,3 +34,12 @@ def move_to(x, y):
         move(v_direction)
     for _ in range(0, diff_y, h_step):
         move(h_direction)
+
+def move_to_row_head():
+    cur_x = get_pos_x()
+
+    if cur_x == 0:
+        return
+
+    for _ in range(cur_x):
+        move(West)

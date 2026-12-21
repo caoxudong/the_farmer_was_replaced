@@ -23,6 +23,7 @@ while True:
 
         if plant_type == Entities.Sunflower:
             harvest_funcs.harvest_sunflower_row(rows_count)
+            move_funcs.move_to_row_head()
         else:
             for j in range(rows_count):
                 harvest_and_plant(plant_type)
